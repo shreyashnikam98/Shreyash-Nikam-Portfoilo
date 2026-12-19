@@ -1,0 +1,38 @@
+/* The WebGL and atmospheric layers must sit above the body paint and below content. */
+body{background:#05060a}
+#space-canvas{z-index:1}
+.universe-effects{z-index:0}
+#space-canvas{display:block;opacity:1}
+#app>main,#app>footer{position:relative;z-index:2}
+.site-header{z-index:12}
+.scroll-progress{z-index:20}
+.noise{z-index:8}
+.cursor-glow{z-index:9}
+#loader,.modal{z-index:50}
+.reveal{opacity:1}
+.skills-pipeline-bg{position:absolute;inset:8% 0 12%;z-index:0;pointer-events:none;opacity:.72;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 15%,black 85%,transparent)}
+.skills-pipeline-bg svg{width:100%;height:100%;overflow:visible}
+.pipeline-track{fill:none;stroke:rgba(196,181,253,.16);stroke-width:1.4;stroke-dasharray:4 10}
+.pipeline-pulse{fill:none;stroke:url(#pipeline-gradient);stroke-width:2;stroke-linecap:round;stroke-dasharray:8 230;filter:url(#pipeline-glow);animation:pipeline-travel 4.8s linear infinite}
+.pipeline-nodes circle{fill:#080b18;stroke:#c4b5fd;stroke-width:1.5;filter:url(#pipeline-glow);animation:pipeline-node 2.6s ease-in-out infinite}
+.pipeline-nodes circle:nth-child(2),.pipeline-nodes circle:nth-child(5){animation-delay:.45s;stroke:#38bdf8}
+.pipeline-nodes circle:nth-child(3),.pipeline-nodes circle:nth-child(6){animation-delay:.9s;stroke:#8b5cf6}
+#skills> :not(.skills-pipeline-bg){position:relative;z-index:1}
+@keyframes pipeline-travel{to{stroke-dashoffset:-480}}
+@keyframes pipeline-node{0%,100%{opacity:.45;transform:scale(1);transform-origin:center}50%{opacity:1;transform:scale(1.32);transform-origin:center}}
+@media (max-width:700px){.skills-pipeline-bg{inset:10% -22% 12%;opacity:.48}.pipeline-track{stroke-width:1}.pipeline-pulse{stroke-width:1.5}}
+@media (prefers-reduced-motion:reduce){.pipeline-pulse,.pipeline-nodes circle{animation:none}}
+
+/* Homepage portrait: the photo remains its own sharp layer while the animated light border stays outside it. */
+.hero-visual .portrait-frame{position:relative;width:min(390px,76vw);height:auto;aspect-ratio:4 / 5;padding:5px;border:0;border-radius:18px;background:#090c18;box-shadow:0 28px 90px rgba(0,0,0,.58),0 0 34px rgba(139,92,246,.18);isolation:isolate;overflow:visible;transform:rotate(2deg);will-change:transform}
+.hero-visual .portrait-frame::before,.hero-visual .portrait-frame::after{content:"";position:absolute;inset:-2px;border-radius:20px;background:conic-gradient(from 0deg,#8b5cf6 0deg,#c4b5fd 70deg,#e9d5ff 125deg,#38bdf8 205deg,#a78bfa 285deg,#8b5cf6 360deg);pointer-events:none}
+.hero-visual .portrait-frame::before{z-index:-1;animation:portrait-border-spin 7s linear infinite}
+.hero-visual .portrait-frame::after{inset:-13px;z-index:-2;opacity:.42;filter:blur(18px);animation:portrait-border-spin 7s linear infinite}
+.portrait-frame-inner{position:relative;width:100%;height:100%;overflow:hidden;border-radius:14px;background:#121729;z-index:1}
+.hero-visual .portrait-frame .portrait-main{position:relative;display:block;inset:auto;width:100%;height:100%;object-fit:cover;object-position:center 24%;border:0;border-radius:14px;box-shadow:none;transform:none;filter:none;backface-visibility:visible}
+.hero-visual .portrait-frame.is-floating{animation:portrait-float 5.5s ease-in-out infinite}
+@keyframes portrait-border-spin{to{transform:rotate(360deg)}}
+@keyframes portrait-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@media(max-width:800px){.hero-visual .portrait-frame{width:min(315px,72vw);border-radius:15px}.hero-visual .portrait-frame::before,.hero-visual .portrait-frame::after{border-radius:17px}.portrait-frame-inner,.hero-visual .portrait-frame .portrait-main{border-radius:11px}}
+@media(max-width:520px){.hero-visual .portrait-frame{width:min(280px,78vw)}}
+@media(prefers-reduced-motion:reduce){.hero-visual .portrait-frame::before,.hero-visual .portrait-frame::after,.hero-visual .portrait-frame.is-floating{animation:none}.hero-visual .portrait-frame{transform:none}}
