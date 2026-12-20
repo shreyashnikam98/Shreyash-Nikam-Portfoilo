@@ -25,14 +25,10 @@ body{background:#05060a}
 
 /* Homepage portrait: the photo remains its own sharp layer while the animated light border stays outside it. */
 .hero-visual .portrait-frame{position:relative;width:min(390px,76vw);height:auto;aspect-ratio:4 / 5;padding:5px;border:0;border-radius:18px;background:#090c18;box-shadow:0 28px 90px rgba(0,0,0,.58),0 0 34px rgba(139,92,246,.18);isolation:isolate;overflow:visible;transform:rotate(2deg);will-change:transform}
-.hero-visual .portrait-frame::before,.hero-visual .portrait-frame::after{content:"";position:absolute;inset:-2px;border-radius:20px;background:conic-gradient(from 0deg,#8b5cf6 0deg,#c4b5fd 70deg,#e9d5ff 125deg,#38bdf8 205deg,#a78bfa 285deg,#8b5cf6 360deg);pointer-events:none}
-.hero-visual .portrait-frame::before{z-index:-1;animation:portrait-border-spin 7s linear infinite}
-.hero-visual .portrait-frame::after{inset:-13px;z-index:-2;opacity:.42;filter:blur(18px);animation:portrait-border-spin 7s linear infinite}
 .portrait-frame-inner{position:relative;width:100%;height:100%;overflow:hidden;border-radius:14px;background:#121729;z-index:1}
 .hero-visual .portrait-frame .portrait-main{position:relative;display:block;inset:auto;width:100%;height:100%;object-fit:cover;object-position:center 24%;border:0;border-radius:14px;box-shadow:none;transform:none;filter:none;backface-visibility:visible}
 .hero-visual .portrait-frame.is-floating{animation:portrait-float 5.5s ease-in-out infinite}
-@keyframes portrait-border-spin{to{transform:rotate(360deg)}}
 @keyframes portrait-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
-@media(max-width:800px){.hero-visual .portrait-frame{width:min(315px,72vw);border-radius:15px}.hero-visual .portrait-frame::before,.hero-visual .portrait-frame::after{border-radius:17px}.portrait-frame-inner,.hero-visual .portrait-frame .portrait-main{border-radius:11px}}
+@media(max-width:800px){.hero-visual .portrait-frame{width:min(315px,72vw);border-radius:15px}.portrait-frame-inner,.hero-visual .portrait-frame .portrait-main{border-radius:11px}}
 @media(max-width:520px){.hero-visual .portrait-frame{width:min(280px,78vw)}}
-@media(prefers-reduced-motion:reduce){.hero-visual .portrait-frame::before,.hero-visual .portrait-frame::after,.hero-visual .portrait-frame.is-floating{animation:none}.hero-visual .portrait-frame{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero-visual .portrait-frame.is-floating{animation:none}.hero-visual .portrait-frame{transform:none}}
